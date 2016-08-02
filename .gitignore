@@ -1,1 +1,7 @@
+### TextMate ###
+*.tmproj
+*.tmproject
+tmtags
+
+### phpDocs ###
 /docs/phpdocs/phpdoc-*
