@@ -1,6 +1,3 @@
-Update guide
-============
-
 ## Introduction
 There are two updates that can be done for BLT2: BLT2 specific updates or Symfony (and related vendors) updates. You can either do one or the other but updates are typically aligned so you update them at the same time.
 
