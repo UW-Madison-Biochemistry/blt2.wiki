@@ -1,5 +1,3 @@
-Developer guide
-===============
 ## Table of contents
 - [Introduction](#introduction)
 - [Configuration](#configuration)
