@@ -1,6 +1,3 @@
-Setup guide
-===========
-
 ## Introduction
 BLT2 was built using a (L|M)AMP stack.  
 
