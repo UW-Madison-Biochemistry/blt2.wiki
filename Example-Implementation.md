@@ -1,4 +1,4 @@
-Example -- UW-Madison, Biochemistry Department
+UW-Madison, Biochemistry Department
 ==============================================
 
 ## Introduction
