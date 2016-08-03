@@ -276,7 +276,10 @@ For example (menu.less):
 
 At each breakpoint, defined by Bootstrap, use a different group of CSS rules. Again, additional CSS are only use to have a greater control of how things are displayed on top of Bootstrap.
 
-**Any changes to these .less files require them to be compiled to CSS by using ```$php bin/console assetic:dump```.**
+**Any changes to these .less files require them to be compiled to CSS by using**
+```sh
+$php bin/console assetic:dump
+```
 
 ## <a name="js"></a>JavaScript
 A lot of the functionality of BLT2 comes from JavaScript (more specifically, jQuery) and [AJAX](https://developer.mozilla.org/en-US/docs/AJAX) ($.get, $.post, $.ajax for jQuery). AJAX allows a website to behave like an application by allowing it to send and retrieve data to the server without refreshing the web page. Similar to CSS(LESS) files, JavaScript files are located in ```/web/js``` and are named after the template which requires them. 
@@ -334,6 +337,10 @@ Here, depending on the data attributes of the button, using $.ajax, enable or di
 
 Most of the JS files are commented thoroughly and should be follow-able.
 
-**Any changes to these .js files require them to be compiled into a single file, BLT2.js, by using ```$php bin/console assetic:dump```.**
+**Any changes to these .js files require them to be compiled into a single file, BLT2.js, by using**
+
+```sh
+$php bin/console assetic:dump
+```
 
 ## <a name="api"></a>API

@@ -82,7 +82,9 @@ To create and submit a new Package, first scan in (or enter in) the tracking num
 
 When the form opens, the Vendor search input box should be opened, ready for you to start typing the name of the Vendor. Once the Vendor is selected, the Receiver search input box should open, ready for you to start typing the name of the Receiver.
 
-If a Package has no attached packing slips (either through the file upload or with a picture taken with a camera), BLT2 will ask if it's okay to submit the Package without one. 
+If a Package has no attached packing slips (either through the file upload or with a picture taken with a camera), BLT2 will ask if it's okay to submit the Package without one.
+
+###**Please note: Using the "Take picture" functionally works optimally with Google Chome 51+ but will work with all browsers that support [WebRTC's MediaDevices API](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia#Browser_compatibility). For all other browsers, you can use the upload file functionality to upload packing slips if required by your department.**
 
 #### Requirements for creating a new Package
 - Tracking number must be unique
