@@ -278,7 +278,7 @@ At each breakpoint, defined by Bootstrap, use a different group of CSS rules. Ag
 
 **Any changes to these .less files require them to be compiled to CSS by using**
 ```sh
-$php bin/console assetic:dump
+$ php bin/console assetic:dump
 ```
 
 ## <a name="js"></a>JavaScript
@@ -340,7 +340,15 @@ Most of the JS files are commented thoroughly and should be follow-able.
 **Any changes to these .js files require them to be compiled into a single file, BLT2.js, by using**
 
 ```sh
-$php bin/console assetic:dump
+$ php bin/console assetic:dump
 ```
 
 ## <a name="api"></a>API
+Each entity, except PackingSlip, in the database (Package, Receiver, Shipper, Vendor) can be interacted with using RESTful calls using a specific URL.
+
+| Entity | URL |
+|--------|-----|
+| Package | /packages |
+| Receiver | /receivers |
+| Shipper | /shippers |
+| Vendor | /vendors |
