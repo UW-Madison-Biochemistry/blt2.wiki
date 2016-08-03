@@ -344,7 +344,7 @@ $ php bin/console assetic:dump
 ```
 
 ## <a name="api"></a>API
-Each entity, except PackingSlip, in the database (Package, Receiver, Shipper, Vendor) can be interacted with using RESTful calls using a specific URL.
+BLT2 has two components: The frontend, which is the website, and the API to help bring together the frontend and the database for which the data is stored. 
 
 | Entity | URL |
 |--------|-----|
