@@ -349,5 +349,5 @@ BLT2 has two components: The frontend, which is the website to help users use BL
 ### Package
 | Name | Route | Method |  Request | Response |
 |------|-------|--------|----------|----------|
-| New | /packages/new | POST | {} | {} |
+| New | /packages/new | POST | {"trackingNumber": "*string*", "numberOfPackages": *int*, "shipperId": *ID of Shipper entity in database*, "receiverId": *ID of Receiver entity in database*, "vendorId": *Id of Vendor entity in database*, "packingSlipPictures": {}} | {} |
 
