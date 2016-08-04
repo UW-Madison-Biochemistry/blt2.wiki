@@ -344,11 +344,10 @@ $ php bin/console assetic:dump
 ```
 
 ## <a name="api"></a>API
-BLT2 has two components: The frontend, which is the website, and the API to help bring together the frontend and the database for which the data is stored. 
+BLT2 has two components: The frontend, which is the website to help users use BLT2, and the API, to help developers manipulate data within BLT2. Each entity in BLT2, except PackingSlip, has a unique URL that can be called to do something with the data that is stored in the database.
 
-| Entity | URL |
-|--------|-----|
-| Package | /packages |
-| Receiver | /receivers |
-| Shipper | /shippers |
-| Vendor | /vendors |
+### Package
+| Name | Route | Method |  Request | Response |
+|------|-------|--------|----------|----------|
+| New | /packages/new | POST | {} | {} |
+

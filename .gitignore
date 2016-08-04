@@ -1,3 +1,6 @@
+### JetBrains ###
+.idea/
+
 ### TextMate ###
 *.tmproj
 *.tmproject
