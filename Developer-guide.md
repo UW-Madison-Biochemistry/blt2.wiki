@@ -7,7 +7,6 @@
 - [Templating](#templating)
 - [CSS](#css)
 - [JavaScript](#js)
-- [API](#api)
 
 ## <a name="introduction"></a>Introduction
 This guide is a walkthrough on how to use BLT2's API along with additional information about the application.
@@ -342,12 +341,3 @@ Most of the JS files are commented thoroughly and should be follow-able.
 ```sh
 $ php bin/console assetic:dump
 ```
-
-## <a name="api"></a>API
-BLT2 has two components: The frontend, which is the website to help users use BLT2, and the API, to help developers manipulate data within BLT2. Each entity in BLT2, except PackingSlip, has a unique URL that can be called to do something with the data that is stored in the database.
-
-### Package
-| Name | Route | Method |  Request | Response |
-|------|-------|--------|----------|----------|
-| New | /packages/new | POST | {"trackingNumber": "*string*", "numberOfPackages": *int*, "shipperId": *ID of Shipper entity in database*, "receiverId": *ID of Receiver entity in database*, "vendorId": *Id of Vendor entity in database*, "packingSlipPictures": {}} | {} |
-
