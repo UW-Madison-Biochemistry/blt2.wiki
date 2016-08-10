@@ -450,15 +450,15 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 #### Package (/packages/*) --> (/packages/new or /packages/{id}/update)
 | Route | HTTP method | Variables required | Variables optional | Response | Description | Note | 
 | ----- | :---------: | ------------------ | ------------------ | -------- | ----------- | ---- | 
-|  /packages/new  |    POST     | **trackingNumber**: String<br /><br />**numberOfPackage**: int<br /><br />**shipperId**: int<br /><br />**vendorId**: int<br /><br />**receiverId**: int | **attachedPackingSlips**: Files that were uploaded through input type file tag<br /><br />**packingSlipPictures**: An array of Data-URL (base64) | **success**: New Package is successfully created<br /><br />**error**: There's a duplicate Package with the same tracking number, an error processing uploaded files (either by file upload or image base64 upload), or required POST data is missing | Creates a new Package | **None** |
-|  /packages/{id}/update  |    POST     | **numberOfPackage**: int<br /><br />**shipperId**: int<br /><br />**vendorId**: int<br /><br />**receiverId**: int | **attachedPackingSlips**: Files that were uploaded through input type file tag<br /><br />**packingSlipPictures**: An array of Data-URL (base64)<br /><br />**deletePackingSlipIds**: An array of Packing Slip ids to be deleted | **success**: Package is successfully updated<br /><br />**error**: It can't find the Package given id, there's a duplicate Package with the same tracking number, an error processing uploaded files (either by file upload or image base64 upload), or required POST data is missing | Updates a Package | **None** |
-|  /packages/{id}/deliver  | PUT | **None** | **None** | **success**: If a package is successfully marked as delivered<br /><br />**error**: Id given is not in the database, package has already been delivered or picked up | Mark Package as delivered | **None** |
-|  /packages/{id}/pickup  | PUT | **userWhoAuthorizedPickUp**: String<br /><br />**userWhoPickedUp**: String | **None** | **success**: Package is successfully marked as picked up<br /><br />**error**: Id given is not in the database, package has already been delivered or picked up | Mark Package as picked up | **None** |
-|  /packages/search  | GET | **term**: String (id of Package) | **None** | **success**: Package, given term, has been found<br /><br />**error**: Id given is not in the database | Search database for exact one Package given term (id) | **None** |
-|  /packages/like  | GET | **term**: String | **None** | **success**: Package, **like** term, has been found<br /><br />**error**: Couldn't find any Packages like term | Search database for Packages like term (id) | **None** |
-|  /packages/{id}/delete  | DELETE | **None** | **None** | **success**: Package is successfully deleted<br /><br />**error**: Could not find Package given Id | Delete Package from database | Currently commented out |
-|  /packages/{id}  | GET | **None** | **None** | A template of the Package | Get Package information | Currently not implemented |
-|  /packages/  | GET | **dateBegin**: String (Date)<br /><br />**dateEnd**: String (Date)| **None** | **success**: Get a list of Packages given dates<br /><br />**error**: There are no Packages between dates | Get a list of Packages between date | **None** |
+| /packages/new |  POST   | **trackingNumber**: String<br /><br />**numberOfPackage**: int<br /><br />**shipperId**: int<br /><br />**vendorId**: int<br /><br />**receiverId**: int | **attachedPackingSlips**: Files that were uploaded through input type file tag<br /><br />**packingSlipPictures**: An array of Data-URL (base64) | **success**: New Package is successfully created<br /><br />**error**: There's a duplicate Package with the same tracking number, an error processing uploaded files (either by file upload or image base64 upload), or required POST data is missing | Creates a new Package | **None** |
+| /packages/{id}/update |  POST   | **numberOfPackage**: int<br /><br />**shipperId**: int<br /><br />**vendorId**: int<br /><br />**receiverId**: int | **attachedPackingSlips**: Files that were uploaded through input type file tag<br /><br />**packingSlipPictures**: An array of Data-URL (base64)<br /><br />**deletePackingSlipIds**: An array of Packing Slip ids to be deleted | **success**: Package is successfully updated<br /><br />**error**: It can't find the Package given id, there's a duplicate Package with the same tracking number, an error processing uploaded files (either by file upload or image base64 upload), or required POST data is missing | Updates a Package | **None** |
+| /packages/{id}/deliver | PUT | **None** | **None** | **success**: If a package is successfully marked as delivered<br /><br />**error**: Id given is not in the database, package has already been delivered or picked up | Mark Package as delivered | **None** |
+| /packages/{id}/pickup | PUT | **userWhoAuthorizedPickUp**: String<br /><br />**userWhoPickedUp**: String | **None** | **success**: Package is successfully marked as picked up<br /><br />**error**: Id given is not in the database, package has already been delivered or picked up | Mark Package as picked up | **None** |
+| /packages/search | GET | **term**: String (id of Package) | **None** | **success**: Package, given term, has been found<br /><br />**error**: Id given is not in the database | Search database for exact one Package given term (id) | **None** |
+| /packages/like | GET | **term**: String | **None** | **success**: Package, **like** term, has been found<br /><br />**error**: Couldn't find any Packages like term | Search database for Packages like term (id) | **None** |
+| /packages/{id}/delete | DELETE | **None** | **None** | **success**: Package is successfully deleted<br /><br />**error**: Could not find Package given Id | Delete Package from database | Currently commented out |
+| /packages/{id} | GET | **None** | **None** | A template of the Package | Get Package information | Currently not implemented |
+| /packages/ | GET | **dateBegin**: String (Date)<br /><br />**dateEnd**: String (Date)| **None** | **success**: Get a list of Packages given dates<br /><br />**error**: There are no Packages between dates | Get a list of Packages between date | **None** |
 
 #### Receiver (/receivers/*) --> (/receivers/new or /receivers/{id}/update)
 | Route | HTTP method | Variables required | Variables optional | Response | Description | Note |
@@ -468,11 +468,11 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 | /receivers/{id}/enable | PUT | **None** | **None** | **success**: Receiver is successfully enabled<br /><br />**error**: Could not find Receiver given Id | Enable a Receiver | **None** |
 | /receivers/{id}/disable | PUT | **None** | **None** | **success**: Receiver is successfully disabled<br /><br />**error**: Could not find Receiver given Id | Disable a Receiver | **None** |
 | /receivers/{id}/delete | DELETE | **None** | **None** | **success**: Receiver is successfully deleted<br /><br />**error**: Could not find Receiver given Id | Delete Receiver from database | Currently commented out |
-|  /receivers/search  | GET | **term**: String (id of Receiver) | **None** | **success**: Receiver, given term, has been found<br /><br />**error**: Id given is not in the database | Search database for exact one Receiver given term (id) | **None** |
-|  /receivers/like  | GET | **term**: String | **None** | **success**: Receiver, **like** term, has been found<br /><br />**error**: Couldn't find any Receivers like term | Search database for Receivers **like** term (id) | **None** |
+| /receivers/search | GET | **term**: String (id of Receiver) | **None** | **success**: Receiver, given term, has been found<br /><br />**error**: Id given is not in the database | Search database for exact one Receiver given term (id) | **None** |
+| /receivers/like | GET | **term**: String | **None** | **success**: Receiver, **like** term, has been found<br /><br />**error**: Couldn't find any Receivers like term | Search database for Receivers **like** term (id) | **None** |
 | /receivers | GET | **None** | **None** | A list of all Receivers | Get a list of all Receivers in database | **None** | 
 | /receivers/packages | GET | **name**: String | **None** | **success**: A list of undelivered/not picked up Packages for Receiver<br /><br />**error**: No Receiver given name or if Receiver is disabled | Get a list of all undelivered/not picked up Packages for Receiver | **None** |
-|  /receivers/{id}  | GET | **None** | **None** | A template of the Receiver | Get Receiver information | Currently not implemented |
+| /receivers/{id} | GET | **None** | **None** | A template of the Receiver | Get Receiver information | Currently not implemented |
 
 #### Shipper (/shippers/*) --> (/shippers/new or /shippers/{id}/update)
 | Route | HTTP method | Variables required | Variables optional | Response | Description | Note |
@@ -482,10 +482,10 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 | /shippers/{id}/enable | PUT | **None** | **None** | **success**: Shipper is successfully enabled<br /><br />**error**: Could not find Shipper given Id | Enable a Shipper | **None** |
 | /shippers/{id}/disable | PUT | **None** | **None** | **success**: Shipper is successfully disabled<br /><br />**error**: Could not find Shipper given Id | Disable a Shipper | **None** |
 | /shippers/{id}/delete | DELETE | **None** | **None** | **success**: Shipper is successfully deleted<br /><br />**error**: Could not find Shipper given Id | Delete Shipper from database | Currently commented out |
-|  /shippers/search  | GET | **term**: String (id of Shipper) | **None** | **success**: Shipper, given term, has been found<br /><br />**error**: Id given is not in the database | Search database for exact one Shipper given term (id) | **None** |
-|  /shippers/like  | GET | **term**: String | **None** | **success**: Shipper, **like** term, has been found<br /><br />**error**: Couldn't find any Shippers like term | Search database for Shippers **like** term (id) | **None** |
+| /shippers/search | GET | **term**: String (id of Shipper) | **None** | **success**: Shipper, given term, has been found<br /><br />**error**: Id given is not in the database | Search database for exact one Shipper given term (id) | **None** |
+| /shippers/like | GET | **term**: String | **None** | **success**: Shipper, **like** term, has been found<br /><br />**error**: Couldn't find any Shippers like term | Search database for Shippers **like** term (id) | **None** |
 | /shippers | GET | **None** | **None** | A list of all Shippers | Get a list of all Shippers in database | **None** | 
-|  /shippers/{id}  | GET | **None** | **None** | A template of the Shipper | Get Shipper information | Currently not implemented |
+| /shippers/{id} | GET | **None** | **None** | A template of the Shipper | Get Shipper information | Currently not implemented |
 
 #### Vendor (/vendors/*) --> (/vendors/new or /vendors/{id}/update)
 | Route | HTTP method | Variables required | Variables optional | Response | Description | Note |
@@ -495,10 +495,10 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 | /vendors/{id}/enable | PUT | **None** | **None** | **success**: Vendor is successfully enabled<br /><br />**error**: Could not find Vendor given Id | Enable a Vendor | **None** |
 | /vendors/{id}/disable | PUT | **None** | **None** | **success**: Vendor is successfully disabled<br /><br />**error**: Could not find Vendor given Id | Disable a Vendor | **None** |
 | /vendors/{id}/delete | DELETE | **None** | **None** | **success**: Vendor is successfully deleted<br /><br />**error**: Could not find Vendor given Id | Delete Vendor from database | Currently commented out |
-|  /vendors/search  | GET | **term**: String (id of Vendor) | **None** | **success**: Vendor, given term, has been found<br /><br />**error**: Id given is not in the database | Search database for exact one Vendor given term (id) | **None** |
-|  /vendors/like  | GET | **term**: String | **None** | **success**: Vendor, **like** term, has been found<br /><br />**error**: Couldn't find any Vendors like term | Search database for Vendors **like** term (id) | **None** |
+| /vendors/search | GET | **term**: String (id of Vendor) | **None** | **success**: Vendor, given term, has been found<br /><br />**error**: Id given is not in the database | Search database for exact one Vendor given term (id) | **None** |
+| /vendors/like | GET | **term**: String | **None** | **success**: Vendor, **like** term, has been found<br /><br />**error**: Couldn't find any Vendors like term | Search database for Vendors **like** term (id) | **None** |
 | /vendors | GET | **None** | **None** | A list of all Vendors | Get a list of all Vendors in database | **None** | 
-|  /vendors/{id}  | GET | **None** | **None** | A template of the Vendor | Get Vendor information | Currently not implemented |
+| /vendors/{id} | GET | **None** | **None** | A template of the Vendor | Get Vendor information | Currently not implemented |
 
 There are also two additional API controllers, PackingSlipController and UserController.
 
@@ -512,5 +512,5 @@ There are also two additional API controllers, PackingSlipController and UserCon
 | Route | HTTP method | Variables required | Variables optional | Response | Description | Note |
 | ----- | :---------: | ------------------ | ------------------ | -------- | ----------- | ---- |
 | /users | GET | **None** | **None** | A list of all unique users in database | Get a list of users in database | Only from the userWhoReceived column in database |
-|  /users/search  | GET | **term**: String | **None** | **success**: User, given term, has been found<br /><br />**error**: User name given is not in the database | Search database for exact one User given term | **None** |
-|  /users/like  | GET | **term**: String | **None** | **success**: User, **like** term, has been found<br /><br />**error**: Couldn't find any Users like term | Search database for Users **like** term | **None** |
+| /users/search | GET | **term**: String | **None** | **success**: User, given term, has been found<br /><br />**error**: User name given is not in the database | Search database for exact one User given term | **None** |
+| /users/like | GET | **term**: String | **None** | **success**: User, **like** term, has been found<br /><br />**error**: Couldn't find any Users like term | Search database for Users **like** term | **None** |
