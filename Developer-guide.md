@@ -450,5 +450,4 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 #### Package (/packages/*) --> (/packages/new or /packages/update)
 | Route | HTTP method | Variables required | Variables optional | Response | Description | 
 | ----- | :---------: | ------------------ | ------------------ | -------- | ----------- |
-|  new  |    POST     | trackingNumber: String
-numberOfPackage: int
+|  new  |    POST     | trackingNumber: String<br />numberOfPackage: int<br />shipperId: ID of Shipper<br />vendorId: ID of Vendor<br />receiverId: ID of Receiver | | Success if created successfully else fail | Creates a new Package |
