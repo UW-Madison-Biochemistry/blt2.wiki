@@ -462,6 +462,7 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 
 #### Receiver (/receivers/*) --> (/receivers/new or /receivers/{id}/update)
 | Route | HTTP method | Variables required | Variables optional | Response | Description | Note |
+| ----- | :---------: | ------------------ | ------------------ | -------- | ----------- | ---- | 
 | /receivers/new | POST | **name**: String<br /><br />**deliveryRoom**: String | **None** | **success**: New Receiver is successfully created<br /><br />**error**: Name already exists and/or disabled | Creates a new Receiver | **None** |
 | /receivers/{id}/update | PUT | **name**: String<br /><br />**deliveryRoom**: String | **None** | **success**: Receiver is successfully updated<br /><br />**error**: Name already exists and/or disabled | Updates a Receiver | **None** |
 | /receivers/{id}/enable | PUT | **None** | **None** | **success**: Receiver is successfully enabled<br /><br />**error**: Could not find Receiver given Id | Enable a Receiver | **None** |
@@ -475,6 +476,7 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 
 #### Shipper (/shippers/*) --> (/shippers/new or /shippers/{id}/update)
 | Route | HTTP method | Variables required | Variables optional | Response | Description | Note |
+| ----- | :---------: | ------------------ | ------------------ | -------- | ----------- | ---- | 
 | /shippers/new | POST | **name**: String | **None** | **success**: New Shipper is successfully created<br /><br />**error**: Name already exists and/or disabled | Creates a new Shipper | **None** |
 | /shippers/{id}/update | PUT | **name**: String | **None** | **success**: Shipper is successfully updated<br /><br />**error**: Name already exists and/or disabled | Updates a Shipper | **None** |
 | /shippers/{id}/enable | PUT | **None** | **None** | **success**: Shipper is successfully enabled<br /><br />**error**: Could not find Shipper given Id | Enable a Shipper | **None** |
@@ -487,6 +489,7 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 
 #### Vendor (/vendors/*) --> (/vendors/new or /vendors/{id}/update)
 | Route | HTTP method | Variables required | Variables optional | Response | Description | Note |
+| ----- | :---------: | ------------------ | ------------------ | -------- | ----------- | ---- | 
 | /vendors/new | POST | **name**: String | **None** | **success**: New Vendor is successfully created<br /><br />**error**: Name already exists and/or disabled | Creates a new Vendor | **None** |
 | /vendors/{id}/update | PUT | **name**: String | **None** | **success**: Vendor is successfully updated<br /><br />**error**: Name already exists and/or disabled | Updates a Vendor | **None** |
 | /vendors/{id}/enable | PUT | **None** | **None** | **success**: Vendor is successfully enabled<br /><br />**error**: Could not find Vendor given Id | Enable a Vendor | **None** |
