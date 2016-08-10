@@ -499,3 +499,18 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 |  /vendors/like  | GET | **term**: String | **None** | **success**: Vendor, **like** term, has been found<br /><br />**error**: Couldn't find any Vendors like term | Search database for Vendors **like** term (id) | **None** |
 | /vendors | GET | **None** | **None** | A list of all Vendors | Get a list of all Vendors in database | **None** | 
 |  /vendors/{id}  | GET | **None** | **None** | A template of the Vendor | Get Vendor information | Currently not implemented |
+
+There are also two additional API controllers, PackingSlipController and UserController.
+
+#### Packing Slip
+| Route | HTTP method | Variables required | Variables optional | Response | Description | Note |
+| ----- | :---------: | ------------------ | ------------------ | -------- | ----------- | ---- |
+| /download/{date}/{trackingNumber}/{filename} | GET | **None** | **None** | Packing Slip file | Download a Packing Slip | **None** | 
+| /preview/{date}/{trackingNumber}/{filename} | GET | **None** | **None** | Packing Slip file | Preview a Packing Slip in window | **None** |
+
+#### User (/users/*) --> (/users/new or /users/search)
+| Route | HTTP method | Variables required | Variables optional | Response | Description | Note |
+| ----- | :---------: | ------------------ | ------------------ | -------- | ----------- | ---- |
+| /users | GET | **None** | **None** | A list of all unique users in database | Get a list of users in database | Only from the userWhoReceived column in database |
+|  /users/search  | GET | **term**: String | **None** | **success**: User, given term, has been found<br /><br />**error**: User name given is not in the database | Search database for exact one User given term | **None** |
+|  /users/like  | GET | **term**: String | **None** | **success**: User, **like** term, has been found<br /><br />**error**: Couldn't find any Users like term | Search database for Users **like** term | **None** |
