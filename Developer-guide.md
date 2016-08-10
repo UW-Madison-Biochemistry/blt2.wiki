@@ -357,7 +357,7 @@ Tests for the backend are located in ```/tests/AppBundle```. You'll need to have
 
 ### <a name="backendapi"></a>API
 Each entity in BLT2, with the exception of Packing Slip, has a controller in the ```API``` folder that can manipulate it. Each controller can create, read, update, delete (see note) entity objects within the database and have specific URLs that can be called to do so. 
- 
+
 ###### Note: Code for deleting entity objects within the database is there in the controller but is currently commented out. As of right now, you can not delete anything from BLT2's database and Packing Slips are only updated to be "deleted" but not actually deleted (renamed to be deleted and updated in database).
 
 For example: Creating a new Vendor
@@ -445,9 +445,17 @@ public function newVendorAction(Request $request) {
 - Else if it exists, then return a response letting the user know that it already exists
 - Else if it does not exist, create a new Vendor entity object, submit it to the database, and return a response letting the user know that it was successfully created
 
-Here is a table of each entity, their routes, required HTTP method, POST variables required, their response and a brief description of what it does.
+Here is a table of each entity, their routes, required HTTP method, POST variables required, their response and a brief description of what it does. In routes that have curly braces such as ```/packages/{id}/update```, the ```id``` is the id used in the database. In this particular example, ```id``` is the tracking number for the Package in the database.
 
-#### Package (/packages/*) --> (/packages/new or /packages/update)
-| Route | HTTP method | Variables required | Variables optional | Response | Description | 
-| ----- | :---------: | ------------------ | ------------------ | -------- | ----------- |
-|  new  |    POST     | **trackingNumber**: String<br /><br />**numberOfPackage**: int<br /><br />**shipperId**: int<br /><br />**vendorId**: int<br /><br />**receiverId**: int | **attachedPackingSlips**: Files that were uploaded through input type file tag<br /><br />**packingSlipPictures**: An array of Data-URL (base64) | **success**: If it successfully creates it<br /><br />**error**: If there's a duplicate Package with the same tracking number, an error processing uploaded files (either by file upload or image base64 upload), or required POST data is missing | Creates a new Package |
+#### Package (/packages/*) --> (/packages/new or /packages/{id}/update)
+| Route | HTTP method | Variables required | Variables optional | Response | Description | Note | 
+| ----- | :---------: | ------------------ | ------------------ | -------- | ----------- | ---- | 
+|  /packages/new  |    POST     | **trackingNumber**: String<br /><br />**numberOfPackage**: int<br /><br />**shipperId**: int<br /><br />**vendorId**: int<br /><br />**receiverId**: int | **attachedPackingSlips**: Files that were uploaded through input type file tag<br /><br />**packingSlipPictures**: An array of Data-URL (base64) | **success**: If it successfully creates it<br /><br />**error**: If there's a duplicate Package with the same tracking number, an error processing uploaded files (either by file upload or image base64 upload), or required POST data is missing | Creates a new Package | **None** |
+|  /packages/{id}/update  |    POST     | **numberOfPackage**: int<br /><br />**shipperId**: int<br /><br />**vendorId**: int<br /><br />**receiverId**: int | **attachedPackingSlips**: Files that were uploaded through input type file tag<br /><br />**packingSlipPictures**: An array of Data-URL (base64)<br /><br />**deletePackingSlipIds**: An array of Packing Slip ids to be deleted | **success**: If it is successfully updated<br /><br />**error**: If it can't find the Package given id, if there's a duplicate Package with the same tracking number, an error processing uploaded files (either by file upload or image base64 upload), or required POST data is missing | Updates a Package | **None** |
+|  /packages/{id}/deliver  | PUT | **None** | **None** | **success**: If a package is successfully marked as delivered<br /><br />**error**: If id given is not in the database, package has already been delivered or picked up | Mark Package as delivered | **None** |
+|  /packages/{id}/pickup  | PUT | **userWhoAuthorizedPickUp**: String<br /><br />**userWhoPickedUp**: String | **None** | **success**: If a Package is successfully marked as picked up<br /><br />**error**: If id given is not in the database, package has already been delivered or picked up | Mark Package as picked up | **None** |
+|  /packages/search  | GET | **term**: String (id of Package) | **None** | **success**: If a Package, given term, has been found<br /><br />**error**: If id given is not in the database | Search database for exact one Package given term (id) | **None** |
+|  /packages/like  | GET | **term**: String | **None** | **success**: If a Package, **like** term, has been found<br /><br />**error**: If it couldn't find any Packages like term | Search database for Packages like term (id) | **None** |
+|  /packages/{id}/delete  | DELETE | **None** | **None** | **success**: If the Package has been deleted<br /><br />**error**: If it couldn't find any Packages like term | Delete Package from database | Currently commented out |
+|  /packages/{id}  | GET | **None** | **None** | A template of the Package | Get Package information | Currently not implemented |
+|  /packages/  | GET | **dateBegin**: String (Date)<br /><br />**dateEnd**: String (Date)| **None** | **success**: Get a list of Packages given dates<br /><br />**error**: If there are no Packages between dates | Get a list of Packages between date | **None** |
