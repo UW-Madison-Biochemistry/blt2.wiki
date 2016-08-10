@@ -7,6 +7,10 @@
 - [Templating](#templating)
 - [CSS](#css)
 - [JavaScript](#js)
+- [Backend](#backend)
+    - [Background](#backendbackground)
+    - [Tests](#backendtests)
+    - [API](#backendapi)
 
 ## <a name="introduction"></a>Introduction
 This guide is a walkthrough on how to use BLT2's API along with additional information about the application.
@@ -17,7 +21,7 @@ All configuration settings are in ```/app/config```. Most of the values in ```co
 ## <a name="structure"></a>Folder structure of BLT2
 A quick overview of the folder structure of BLT2 (and in Symfony in general) can be found [here](http://symfony.com/doc/current/quick_tour/the_architecture.html).
 
-Controllers for BLT2 are located in ```/src/AppBundle/Controller```. The ```API``` folder holds all functionality for BLT2's API while the ```Frontend``` folder holds all functionality for routing.
+Controllers for BLT2 are located in ```/src/AppBundle/Controller```. The ```API``` folder holds all functionality for BLT2's API while the ```Frontend``` folder holds all functionality for the website.
 
 BLT2 uses [Twig](http://twig.sensiolabs.org) templating to generate its HTML prior to sending it back to the user as a response. These templates reside in ```/app/Resources/views```. The ```blocks``` folder contains reusable Twig templates and are used throughout BLT2 for code reusability.
 
@@ -341,3 +345,110 @@ Most of the JS files are commented thoroughly and should be follow-able.
 ```sh
 $ php bin/console assetic:dump
 ```
+
+## <a name="backend"></a>Backend
+### <a name="backendbackground"></a>Background
+The source of all the backend are located in ```/src/AppBundle/Controller```. You'll notice that there are two folders: ```API``` and ```Frontend```. As previously explained, the ```API``` folder holds all functionality for BLT2's API while the ```Frontend``` folder holds all functionality for the website.
+
+The ```Frontend``` folder holds all calls to render templates for the website (and its route to call the controller). Anything dealing with entities are in the ```API``` folder (creation, update, deletion). 
+   
+### <a name="backendtests"></a>Tests
+Tests for the backend are located in ```/tests/AppBundle```. You'll need to have ```phpunit``` installed along with a server running BLT2 to run the tests. As of this writing, about 93% of the code in ```src``` are tested.
+
+### <a name="backendapi"></a>API
+Each entity in BLT2, with the exception of Packing Slip, has a controller in the ```API``` folder that can manipulate it. Each controller can create, read, update, delete (see note) entity objects within the database and have specific URLs that can be called to do so. 
+ 
+###### Note: Code for deleting entity objects within the database is there in the controller but is currently commented out. As of right now, you can not delete anything from BLT2's database and Packing Slips are only updated to be "deleted" but not actually deleted (renamed to be deleted and updated in database).
+
+For example: Creating a new Vendor
+```php
+/**
+ * Route to creating a new Vendor
+ *
+ * @api
+ *
+ * @param Request $request Symfony global request variable
+ *
+ * @return JsonResponse Results of the call
+ * 
+ * @Route("/vendors/new", name="newVendor")
+ * @Method({"POST"})
+ */
+public function newVendorAction(Request $request) {
+    // Name of new Vendor
+    $nameOfNewVendor = $request->request->get("name");
+
+    // Get the Vendor repository
+    $vendorRepository = $this->getDoctrine()->getRepository("AppBundle:Vendor");
+
+    // Does the new Vendor's name already exists in database
+    $existingVendorGivenName = $vendorRepository->findBy(array('name' => $nameOfNewVendor));
+
+    // If the query is not empty, a Vendor with the given name already exists
+    if (!empty($existingVendorGivenName)) {
+        // If it is disabled, return response letting the user know the Vendor is disabled
+        // else return saying that the Vendor already exists
+        if ($existingVendorGivenName[0]->getEnabled() == false) {
+            // Set up the response
+            $results = array(
+                'result' => 'error',
+                'message' => '\'' . $nameOfNewVendor . '\' already exists; disabled',
+                'object' => []
+            );
+
+            return new JsonResponse($results);
+        } else {
+            // Set up the response
+            $results = array(
+                'result' => 'error',
+                'message' => '\'' . $nameOfNewVendor . '\' already exists',
+                'object' => []
+            );
+
+            return new JsonResponse($results);
+        }
+    } else { // Create a new Vendor
+
+        // Get user | anon. is temp for testing
+        $user = $this->get('security.token_storage')->getToken()->getUser();
+
+        // Create a new Vendor entity and set its properties
+        $newVendor = new Vendor($nameOfNewVendor, $user);
+
+        // Get entity manager
+        $em = $this->get('doctrine.orm.entity_manager');
+
+        // Push the new Vendor to database
+        $em->persist($newVendor);
+        $em->flush();
+
+        // Get the new vendor and return it
+        $submittedVendor = $vendorRepository->findBy(["name" => $nameOfNewVendor]);
+
+        // Set up the response
+        $results = array(
+            'result' => 'success',
+            'message' => 'Successfully created \'' . $nameOfNewVendor . '\'',
+            'object' => json_decode($this->get('serializer')->serialize($submittedVendor, 'json'))
+        );
+
+        return new JsonResponse($results);
+    }
+
+
+}
+```
+- Someone submits POST data with the new Vendor's name to the route ```/vendors/new```
+- The function grabs the POST data from the request and puts it in a variable
+- Get the Vendor repository and search the repo for any duplicates based on the name submitted from POST
+- If it exists but disabled, then return a response letting the user know that it's a duplicate but disabled
+- Else if it exists, then return a response letting the user know that it already exists
+- Else if it does not exist, create a new Vendor entity object, submit it to the database, and return a response letting the user know that it was successfully created
+
+Here is a table of each entity, their routes, required HTTP method, POST variables required, their response and a brief description of what it does.
+
+#### Package (/packages/*) --> (/packages/new or /packages/update)
+| Route | HTTP method | Variables required | Variables optional | Response | Description | 
+| ----- | :---------: | ------------------ | ------------------ | -------- | ----------- |
+|  new  |    POST     | trackingNumber: String
+numberOfPackage: int
