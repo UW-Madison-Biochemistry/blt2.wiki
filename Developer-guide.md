@@ -450,4 +450,4 @@ Here is a table of each entity, their routes, required HTTP method, POST variabl
 #### Package (/packages/*) --> (/packages/new or /packages/update)
 | Route | HTTP method | Variables required | Variables optional | Response | Description | 
 | ----- | :---------: | ------------------ | ------------------ | -------- | ----------- |
-|  new  |    POST     | trackingNumber: String<br /><br />numberOfPackage: int<br /><br />shipperId: int<br /><br />vendorId: int<br /><br />receiverId: int | | Success if created successfully else fail | Creates a new Package |
+|  new  |    POST     | **trackingNumber**: String<br /><br />**numberOfPackage**: int<br /><br />**shipperId**: int<br /><br />**vendorId**: int<br /><br />**receiverId**: int | **attachedPackingSlips**: Files that were uploaded through input type file tag<br /><br />**packingSlipPictures**: An array of Data-URL (base64) | **success**: If it successfully creates it<br /><br />**error**: If there's a duplicate Package with the same tracking number, an error processing uploaded files (either by file upload or image base64 upload), or required POST data is missing | Creates a new Package |
