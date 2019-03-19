@@ -19,7 +19,7 @@ BLT2 was built using a (L|M)AMP stack.
 2. Clone the repository into its own folder
 
     ```
-    $ git clone https://github.com/charlielor/blt2.git
+    $ git clone https://github.com/UW-Madison-Biochemistry/blt2.git
     ```
 3. Navigate into the folder
 
